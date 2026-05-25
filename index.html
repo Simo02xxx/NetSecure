@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetSecure Solutions — Matériel Réseau & Services IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:        #050c14;
+      --surface:   #0a1628;
+      --surface2:  #0f1f36;
+      --border:    #1a3050;
+      --accent:    #00d4ff;
+      --accent2:   #00ff9d;
+      --danger:    #ff3c5a;
+      --text:      #e2eaf4;
+      --muted:     #5a7a9a;
+      --heading:   'Barlow Condensed', sans-serif;
+      --mono:      'DM Mono', monospace;
+      --body:      'Barlow', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── GRID BG ─── */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(5,12,20,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      font-family: var(--mono);
+      font-weight: 500;
+      color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: var(--heading);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: .06em;
+      color: var(--text);
+    }
+
+    .logo-text span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      font-family: var(--mono);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      padding: 8px 20px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      text-decoration: none;
+    }
+
+    .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 5% 80px;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,.12) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,255,157,.08) 0%, transparent 70%);
+      bottom: 0; left: 10%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .1em;
+      color: var(--accent2);
+      border: 1px solid rgba(0,255,157,.25);
+      padding: 5px 14px;
+      margin-bottom: 2rem;
+      animation: fadeDown .8s ease both;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .4; transform: scale(1.5); }
+    }
+
+    h1 {
+      font-family: var(--heading);
+      font-weight: 900;
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      line-height: .95;
+      letter-spacing: -.01em;
+      text-transform: uppercase;
+      color: #fff;
+      animation: fadeUp .9s .1s ease both;
+    }
+
+    h1 .accent { color: var(--accent); }
+    h1 .accent2 { color: var(--accent2); }
+
+    .hero-line {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      margin: 1.6rem 0;
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      animation: fadeUp .9s .3s ease both;
+    }
+
+    .hero-sub strong { color: var(--text); font-weight: 500; }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp .9s .4s ease both;
+    }
+
+    .btn-primary {
+      font-family: var(--heading);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 14px 34px;
+      background: linear-gradient(135deg, var(--accent), #0099bb);
+      color: var(--bg);
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      text-decoration: none;
+      display: inline-block;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,212,255,.35);
+    }
+
+    .btn-outline {
+      font-family: var(--heading);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 14px 34px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp .9s .5s ease both;
+    }
+
+    .stat-num {
+      font-family: var(--heading);
+      font-weight: 900;
+      font-size: 2.4rem;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-top: .3rem;
+    }
+
+    /* ─── FLOATING DEVICE VISUAL ─── */
+    .hero-visual {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      display: none;
+      z-index: 1;
+      animation: fadeUp .9s .3s ease both;
+    }
+
+    @media(min-width: 1100px) { .hero-visual { display: block; } }
+
+    .device-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .device-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .device-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+    }
+
+    .device-title {
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .1em;
+      color: var(--accent);
+    }
+
+    .status-online {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: .65rem;
+      color: var(--accent2);
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent2);
+      animation: pulse 2s infinite;
+    }
+
+    .traffic-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 60px;
+      margin-bottom: 1rem;
+    }
+
+    .bar {
+      flex: 1;
+      background: linear-gradient(0deg, var(--accent), rgba(0,212,255,.2));
+      border-radius: 2px 2px 0 0;
+      animation: barGrow 1.5s ease both;
+      transform-origin: bottom;
+    }
+
+    @keyframes barGrow {
+      from { transform: scaleY(0); }
+      to   { transform: scaleY(1); }
+    }
+
+    .device-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--muted);
+    }
+
+    .device-row span:last-child { color: var(--accent2); }
+
+    .ping-line {
+      margin-top: 1rem;
+      font-family: var(--mono);
+      font-size: .65rem;
+      color: var(--muted);
+    }
+
+    .ping-val { color: var(--accent2); }
+
+    /* ─── SECTIONS COMMON ─── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 5%;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: .8rem;
+    }
+
+    .section-title {
+      font-family: var(--heading);
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      background: var(--surface);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      width: max-content;
+      animation: scroll 22s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      white-space: nowrap;
+    }
+
+    .marquee-item::before {
+      content: '◆';
+      color: var(--accent);
+      font-size: .5rem;
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--surface); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      margin-top: 4rem;
+      border: 1px solid var(--border);
+    }
+
+    .service-card {
+      background: var(--bg);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+
+    .service-card:hover { background: var(--surface2); }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .4s ease;
+    }
+
+    .service-card:hover::after { width: 100%; }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: rgba(0,212,255,.08);
+      border: 1px solid rgba(0,212,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      transition: background .3s;
+    }
+
+    .service-card:hover .service-icon {
+      background: rgba(0,212,255,.15);
+      border-color: var(--accent);
+    }
+
+    .service-name {
+      font-family: var(--heading);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: .6rem;
+    }
+
+    .service-desc {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-family: var(--mono);
+      font-size: .65rem;
+      letter-spacing: .1em;
+      color: var(--accent);
+      border: 1px solid rgba(0,212,255,.2);
+      padding: 3px 10px;
+    }
+
+    /* ─── PRODUCTS ─── */
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color .3s, transform .3s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .product-img {
+      height: 160px;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,212,255,.05), rgba(0,255,157,.05));
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      font-family: var(--mono);
+      font-size: .6rem;
+      letter-spacing: .08em;
+      padding: 3px 8px;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 500;
+    }
+
+    .product-body { padding: 1.4rem; }
+
+    .product-brand {
+      font-family: var(--mono);
+      font-size: .65rem;
+      letter-spacing: .12em;
+      color: var(--accent);
+      margin-bottom: .4rem;
+    }
+
+    .product-name {
+      font-family: var(--heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: .5rem;
+    }
+
+    .product-specs {
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .product-price {
+      font-family: var(--heading);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--accent2);
+    }
+
+    .product-price span {
+      font-size: .8rem;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-weight: 400;
+    }
+
+    .btn-sm {
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .08em;
+      padding: 7px 16px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      text-decoration: none;
+    }
+
+    .btn-sm:hover { background: var(--accent); color: var(--bg); }
+
+    /* ─── WHY US ─── */
+    #why { background: var(--surface); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    @media(max-width: 900px) { .why-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .why-list { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+
+    .why-item {
+      display: flex;
+      gap: 1.2rem;
+      padding: 1.2rem;
+      border: 1px solid transparent;
+      transition: border-color .3s, background .3s;
+    }
+
+    .why-item:hover { border-color: var(--border); background: var(--bg); }
+
+    .why-num {
+      font-family: var(--heading);
+      font-weight: 900;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: rgba(0,212,255,.15);
+      flex-shrink: 0;
+      width: 50px;
+    }
+
+    .why-text h3 {
+      font-family: var(--heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #fff;
+      margin-bottom: .4rem;
+    }
+
+    .why-text p { font-size: .88rem; color: var(--muted); }
+
+    /* METRICS PANEL */
+    .metrics-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2rem;
+    }
+
+    .metrics-panel h3 {
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .8rem 0;
+      border-bottom: 1px solid rgba(26,48,80,.5);
+    }
+
+    .metric-label {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    .metric-bar-wrap {
+      flex: 1;
+      margin: 0 1.5rem;
+      height: 4px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .metric-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      animation: barFill 1.5s ease both;
+      transform-origin: left;
+    }
+
+    @keyframes barFill {
+      from { width: 0 !important; }
+    }
+
+    .metric-val {
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--accent2);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .testi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+    }
+
+    .testi-quote {
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--accent);
+      font-family: var(--heading);
+      font-weight: 900;
+      margin-bottom: 1rem;
+      opacity: .5;
+    }
+
+    .testi-text {
+      font-size: .95rem;
+      color: var(--text);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--heading);
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--bg);
+    }
+
+    .testi-name {
+      font-family: var(--heading);
+      font-weight: 700;
+      font-size: .95rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #fff;
+    }
+
+    .testi-role {
+      font-family: var(--mono);
+      font-size: .65rem;
+      color: var(--muted);
+      letter-spacing: .06em;
+    }
+
+    .testi-stars {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      color: var(--accent2);
+      font-size: .8rem;
+      letter-spacing: 2px;
+    }
+
+    /* ─── CTA ─── */
+    #cta {
+      background: var(--surface);
+      text-align: center;
+      padding: 120px 5%;
+    }
+
+    .cta-box {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent));
+      z-index: -1;
+      background-size: 200% 200%;
+      animation: gradShift 4s linear infinite;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+
+    @keyframes gradShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .cta-inner {
+      background: var(--surface);
+      padding: 4rem 3rem;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+
+    .cta-inner h2 {
+      font-family: var(--heading);
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .cta-inner p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-input {
+      font-family: var(--mono);
+      font-size: .85rem;
+      padding: 13px 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      min-width: 260px;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .cta-input:focus { border-color: var(--accent); }
+    .cta-input::placeholder { color: var(--muted); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 4rem 5% 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    @media(max-width: 900px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media(max-width: 500px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+
+    .footer-brand p {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      line-height: 1.6;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+
+    .footer-col ul a {
+      font-size: .88rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-col ul a:hover { color: var(--text); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: .68rem;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-socials a {
+      width: 34px; height: 34px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+
+    .footer-socials a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── MOBILE ─── */
+    @media(max-width: 700px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.5rem; }
+      .cta-inner { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">NS</div>
+    <span class="logo-text">Net<span>Secure</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Produits</a></li>
+    <li><a href="#why">Pourquoi nous</a></li>
+    <li><a href="#testi">Clients</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Devis Gratuit</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Infrastructure réseau certifiée
+    </div>
+    <h1>
+      Réseau<br/>
+      <span class="accent">Sécurisé.</span><br/>
+      <span class="accent2">Performant.</span>
+    </h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">
+      NetSecure Solutions est votre partenaire de confiance pour le <strong>matériel réseau professionnel</strong> et les <strong>services IT managés</strong> — de la conception à la maintenance.
+    </p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-primary">Obtenir un devis</a>
+      <a href="#services" class="btn-outline">Découvrir nos offres</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">// Clients actifs</div>
+      </div>
+      <div>
+        <div class="stat-num">99.9%</div>
+        <div class="stat-label">// Uptime garanti</div>
+      </div>
+      <div>
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">// Support dédié</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING CARD -->
+  <div class="hero-visual">
+    <div class="device-card">
+      <div class="device-header">
+        <span class="device-title">// NETWORK_MONITOR</span>
+        <span class="status-online"><span class="status-dot"></span>ONLINE</span>
+      </div>
+      <div class="traffic-bars">
+        <div class="bar" style="height:40%;animation-delay:.1s"></div>
+        <div class="bar" style="height:65%;animation-delay:.2s"></div>
+        <div class="bar" style="height:45%;animation-delay:.3s"></div>
+        <div class="bar" style="height:80%;animation-delay:.4s"></div>
+        <div class="bar" style="height:55%;animation-delay:.5s"></div>
+        <div class="bar" style="height:90%;animation-delay:.6s"></div>
+        <div class="bar" style="height:70%;animation-delay:.7s"></div>
+        <div class="bar" style="height:60%;animation-delay:.8s"></div>
+        <div class="bar" style="height:85%;animation-delay:.9s"></div>
+        <div class="bar" style="height:50%;animation-delay:1s"></div>
+        <div class="bar" style="height:75%;animation-delay:1.1s"></div>
+        <div class="bar" style="height:95%;animation-delay:1.2s"></div>
+      </div>
+      <div class="device-row"><span>Firewall</span><span>ACTIF</span></div>
+      <div class="device-row"><span>VPN Tunnel</span><span>CHIFFRÉ</span></div>
+      <div class="device-row"><span>Intrusions</span><span>0 DÉTECTÉE</span></div>
+      <div class="device-row"><span>Bande passante</span><span>10 Gbps</span></div>
+      <div class="ping-line">Latence : <span class="ping-val">2ms</span> · Paquets perdus : <span class="ping-val">0%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Cisco Systems</span>
+    <span class="marquee-item">Fortinet</span>
+    <span class="marquee-item">Juniper Networks</span>
+    <span class="marquee-item">Palo Alto Networks</span>
+    <span class="marquee-item">HPE Aruba</span>
+    <span class="marquee-item">Ubiquiti</span>
+    <span class="marquee-item">Mikrotik</span>
+    <span class="marquee-item">Check Point</span>
+    <span class="marquee-item">SonicWall</span>
+    <span class="marquee-item">Netgear</span>
+    <span class="marquee-item">TP-Link Business</span>
+    <span class="marquee-item">D-Link Pro</span>
+    <!-- duplicate for seamless -->
+    <span class="marquee-item">Cisco Systems</span>
+    <span class="marquee-item">Fortinet</span>
+    <span class="marquee-item">Juniper Networks</span>
+    <span class="marquee-item">Palo Alto Networks</span>
+    <span class="marquee-item">HPE Aruba</span>
+    <span class="marquee-item">Ubiquiti</span>
+    <span class="marquee-item">Mikrotik</span>
+    <span class="marquee-item">Check Point</span>
+    <span class="marquee-item">SonicWall</span>
+    <span class="marquee-item">Netgear</span>
+    <span class="marquee-item">TP-Link Business</span>
+    <span class="marquee-item">D-Link Pro</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">// 01 — NOS SERVICES</div>
+  <h2 class="section-title reveal">Solutions IT<br/>sur mesure</h2>
+  <p class="section-desc reveal">De la mise en place d'infrastructures réseau au support quotidien, nous couvrons l'intégralité de vos besoins technologiques.</p>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon">🔒</div>
+      <div class="service-name">Cybersécurité</div>
+      <p class="service-desc">Audit de sécurité, pare-feu nouvelle génération, protection contre les intrusions et chiffrement end-to-end pour vos données sensibles.</p>
+      <span class="service-tag">Firewall · IDS/IPS · SOC</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <div class="service-name">Infrastructure Réseau</div>
+      <p class="service-desc">Conception, déploiement et optimisation de réseaux LAN/WAN/SD-WAN. Du câblage structuré aux solutions sans fil Wi-Fi 6E.</p>
+      <span class="service-tag">LAN · WAN · SD-WAN · Wi-Fi</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">☁️</div>
+      <div class="service-name">Cloud & Virtualisation</div>
+      <p class="service-desc">Migration vers le cloud, virtualisation de serveurs et solutions hybrides adaptées à votre croissance et à vos budgets.</p>
+      <span class="service-tag">AWS · Azure · VMware</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🖥️</div>
+      <div class="service-name">Support IT Managé</div>
+      <p class="service-desc">Infogérance complète, monitoring 24/7, helpdesk réactif et maintenance préventive pour une tranquillité d'esprit totale.</p>
+      <span class="service-tag">MSP · NOC · Helpdesk</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📡</div>
+      <div class="service-name">Télécommunications</div>
+      <p class="service-desc">Déploiement fibre optique, VoIP d'entreprise, liaisons MPLS et solutions de connectivité haut débit pour tous sites.</p>
+      <span class="service-tag">Fibre · VoIP · MPLS</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <div class="service-name">Audit & Conseil</div>
+      <p class="service-desc">Diagnostic de votre parc informatique, recommandations stratégiques et plans de migration pour moderniser votre SI.</p>
+      <span class="service-tag">Audit · RGPD · DSI Externalisé</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-label reveal">// 02 — CATALOGUE PRODUITS</div>
+      <h2 class="section-title reveal">Matériel réseau<br/>certifié</h2>
+    </div>
+    <a href="#cta" class="btn-outline reveal">Voir tout le catalogue →</a>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-img">
+        🔀
+        <span class="product-badge">BEST-SELLER</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">CISCO</div>
+        <div class="product-name">Catalyst 9300 Series</div>
+        <p class="product-specs">Switch manageable 48 ports PoE+ · 10G uplinks · StackWise-160 · Cisco DNA Center</p>
+        <div class="product-footer">
+          <div class="product-price">3 200 MAD <span>/ unité</span></div>
+          <a href="#cta" class="btn-sm">Devis</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">🛡️</div>
+      <div class="product-body">
+        <div class="product-brand">FORTINET</div>
+        <div class="product-name">FortiGate 200F</div>
+        <p class="product-specs">NGFW 20 Gbps · IPS · App Control · SSL Inspection · VPN · HA clustering</p>
+        <div class="product-footer">
+          <div class="product-price">18 500 MAD <span>/ unité</span></div>
+          <a href="#cta" class="btn-sm">Devis</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        📶
+        <span class="product-badge">NOUVEAU</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">UBIQUITI</div>
+        <div class="product-name">UniFi U7 Pro</div>
+        <p class="product-specs">Wi-Fi 7 · Tri-band · 9.3 Gbps · 300+ clients · PoE+ · UniFi Network App</p>
+        <div class="product-footer">
+          <div class="product-price">2 800 MAD <span>/ unité</span></div>
+          <a href="#cta" class="btn-sm">Devis</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">🖧</div>
+      <div class="product-body">
+        <div class="product-brand">HPE ARUBA</div>
+        <div class="product-name">CX 6300 Switch</div>
+        <p class="product-specs">L3 manageable · 48G PoE+ · 4x25G SFP+ · VSX · AOS-CX · ZTP ready</p>
+        <div class="product-footer">
+          <div class="product-price">8 900 MAD <span>/ unité</span></div>
+          <a href="#cta" class="btn-sm">Devis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-label reveal">// 03 — POURQUOI NETSECURE</div>
+      <h2 class="section-title reveal">L'expertise réseau<br/>au service de<br/>votre croissance</h2>
+      <p class="section-desc reveal">Depuis 10 ans, nous accompagnons PME, grandes entreprises et administrations publiques au Maroc et en Afrique.</p>
+
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="why-num">01</div>
+          <div class="why-text">
+            <h3>Ingénieurs certifiés</h3>
+            <p>Équipe de 30+ experts certifiés CCNP, CCIE, FortiNSE, AWS Solutions Architect.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">02</div>
+          <div class="why-text">
+            <h3>Stock local immédiat</h3>
+            <p>Entrepôt à Casablanca avec +1 200 références disponibles. Livraison J+1 sur tout le Maroc.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">03</div>
+          <div class="why-text">
+            <h3>Support réactif 24/7</h3>
+            <p>Centre d'opérations réseau (NOC) disponible en continu. SLA garanti contractuellement.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">04</div>
+          <div class="why-text">
+            <h3>Prix compétitifs</h3>
+            <p>Partenaire officiel Cisco, Fortinet, Ubiquiti. Meilleurs tarifs avec garantie fabricant.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="metrics-panel">
+        <h3>// PERFORMANCE_REPORT — Q4 2024</h3>
+        <div class="metric-row">
+          <span class="metric-label">Satisfaction client</span>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:97%"></div></div>
+          <span class="metric-val">97%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Uptime réseau</span>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:99.9%"></div></div>
+          <span class="metric-val">99.9%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Tickets résolus J+1</span>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:92%"></div></div>
+          <span class="metric-val">92%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Taux de renouvellement</span>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:88%"></div></div>
+          <span class="metric-val">88%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Livraison dans les délais</span>
+          <div class="metric-bar-wrap"><div class="metric-bar" style="width:100%"></div></div>
+          <span class="metric-val">100%</span>
+        </div>
+        <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);">
+          <div style="font-family:var(--mono);font-size:.65rem;color:var(--muted)">Clients PME ··· 68%</div>
+          <div style="font-family:var(--mono);font-size:.65rem;color:var(--muted);margin-top:.4rem">Grandes entreprises ·· 22%</div>
+          <div style="font-family:var(--mono);font-size:.65rem;color:var(--muted);margin-top:.4rem">Secteur public ········ 10%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="section-label reveal">// 04 — TÉMOIGNAGES</div>
+  <h2 class="section-title reveal">Ce que disent<br/>nos clients</h2>
+
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">NetSecure a entièrement revu notre infrastructure réseau en 3 semaines. Zéro interruption de service. Le NOC est toujours disponible et réactif.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">KA</div>
+        <div>
+          <div class="testi-name">Karim Alaoui</div>
+          <div class="testi-role">DSI · Groupe Industriel Casablanca</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Nous avons migré vers une architecture SD-WAN sur 12 sites au Maroc. L'équipe NetSecure a géré le projet de A à Z avec une expertise impressionnante.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SB</div>
+        <div>
+          <div class="testi-name">Sara Benali</div>
+          <div class="testi-role">CTO · Retail Chain Morocco</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Le meilleur rapport qualité-prix du marché. Matériel Cisco livré en 24h, installation le lendemain. Un partenaire IT de confiance depuis 4 ans.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">YM</div>
+        <div>
+          <div class="testi-name">Youssef Mrini</div>
+          <div class="testi-role">Directeur IT · Banque Régionale</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-box">
+    <div class="cta-inner">
+      <div class="section-label" style="text-align:center;margin-bottom:1rem;">// CONTACTEZ-NOUS</div>
+      <h2>Prêt à sécuriser<br/>votre réseau ?</h2>
+      <p>Obtenez un audit gratuit de votre infrastructure et un devis personnalisé sous 24h.</p>
+      <div class="cta-form">
+        <input type="email" class="cta-input" placeholder="votre@email.com" />
+        <button class="btn-primary" onclick="alert('Merci ! Un expert vous contactera sous 24h.')">Devis gratuit →</button>
+      </div>
+      <p style="font-family:var(--mono);font-size:.65rem;color:var(--muted);margin-top:1.2rem;">
+        Ou appelez-nous : <strong style="color:var(--accent)">+212 522 XXX XXX</strong> · Disponible 24/7
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom:.8rem;display:inline-flex">
+        <div class="logo-icon">NS</div>
+        <span class="logo-text">Net<span>Secure</span></span>
+      </a>
+      <p>Votre partenaire IT de confiance au Maroc. Matériel réseau, cybersécurité et services managés pour les entreprises ambitieuses.</p>
+    </div>
+    <div class="footer-col">
+      <h4>// SERVICES</h4>
+      <ul>
+        <li><a href="#">Cybersécurité</a></li>
+        <li><a href="#">Infrastructure réseau</a></li>
+        <li><a href="#">Cloud & Virtualisation</a></li>
+        <li><a href="#">Support IT Managé</a></li>
+        <li><a href="#">Télécommunications</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// PRODUITS</h4>
+      <ul>
+        <li><a href="#">Switches</a></li>
+        <li><a href="#">Firewalls</a></li>
+        <li><a href="#">Points d'accès Wi-Fi</a></li>
+        <li><a href="#">Routeurs</a></li>
+        <li><a href="#">Câblage structuré</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// ENTREPRISE</h4>
+      <ul>
+        <li><a href="#">À propos</a></li>
+        <li><a href="#">Partenaires</a></li>
+        <li><a href="#">Certifications</a></li>
+        <li><a href="#">Carrières</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 NetSecure Solutions. Tous droits réservés. · Casablanca, Maroc</span>
+    <div class="footer-socials">
+      <a href="#" title="LinkedIn">in</a>
+      <a href="#" title="Twitter">𝕏</a>
+      <a href="#" title="WhatsApp">📱</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth active nav link
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section[id]');
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
